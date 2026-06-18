@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale="1.0" />
+  <title>AI Resume Analyzer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #f4f4f4;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    textarea {
+      width: 100%;
+      height: 250px;
+      padding: 10px;
+      font-size: 16px;
+      resize: vertical;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: white;
+      border-radius: 8px;
+    }
+
+    ul {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>AI Resume Analyzer</h1>
+
+  <p>Paste your resume below and click <strong>Analyze Resume</strong>.</p>
+
+  <textarea id="resume" placeholder="Paste your resume here..."></textarea>
+
+  <br>
+
+  <button onclick="analyzeResume()">Analyze Resume</button>
+
+  <div class="result" id="output"></div>
+
+  <script>
+    function analyzeResume() {
+      const text = document.getElementById("resume").value.toLowerCase();
+
+      const keywords = [
+        "python",
+        "java",
+        "javascript",
+        "html",
+        "css",
+        "react",
+        "node",
+        "sql",
+        "git",
+        "github",
+        "aws",
+        "docker",
+        "machine learning",
+        "communication",
+        "leadership",
+        "teamwork"
+      ];
+
+      let score = 0;
+      let found = [];
+
+      keywords.forEach(keyword => {
+        if (text.includes(keyword)) {
+          score++;
+          found.push(keyword);
+        }
+      });
+
+      let feedback = [];
+
+      if (!text.includes("education")) {
+        feedback.push("Add an Education section.");
+      }
+
+      if (!text.includes("experience")) {
+        feedback.push("Include Work Experience or Internship details.");
+      }
+
+      if (!text.includes("project")) {
+        feedback.push("Mention personal or academic projects.");
+      }
+
+      if (!text.includes("skill")) {
+        feedback.push("Include a dedicated Skills section.");
+      }
+
+      if (text.length < 500) {
+        feedback.push("Your resume may be too short. Add more relevant details.");
+      }
+
+      const percent = Math.round((score / keywords.length) * 100);
+
+      document.getElementById("output").innerHTML = `
+        <h2>Analysis Result</h2>
+        <p><strong>Keyword Score:</strong> ${score} / ${keywords.length}</p>
+        <p><strong>Match Percentage:</strong> ${percent}%</p>
+
+        <h3>Detected Keywords</h3>
+        <p>${found.length ? found.join(", ") : "No keywords detected."}</p>
+
+        <h3>Suggestions</h3>
+        ${
+          feedback.length
+            ? "<ul>" + feedback.map(item => `<li>${item}</li>`).join("") + "</ul>"
+            : "<p>Your resume includes many important sections. Consider tailoring it to the specific job description for even better results.</p>"
+        }
+      `;
+    }
+  </script>
+
+</body>
+</html>
